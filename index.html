@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primario: #ff4d6d;
+            --color-secundario: #ff85a1;
+            --fondo: #fff0f3;
+            --dorado: #d4af37;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; overflow-x: hidden; color: #333;
+        }
+
+        /* --- PANTALLA DE BLOQUEO --- */
+        #lock-screen {
+            text-align: center; background: white; padding: 2.5rem;
+            border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 100; transition: all 0.8s ease; width: 90%; max-width: 450px;
+        }
+
+        .titulo-grande {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem; color: var(--color-primario);
+            margin: 10px 0 20px 0; line-height: 1.2;
+        }
+
+        .texto-pequeno {
+            font-size: 0.85rem; color: #666; margin-bottom: 5px;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .heart-icon { color: var(--color-primario); font-size: 50px; animation: beat 1s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.2); } }
+
+        /* --- LLUVIA DE CORAZONES --- */
+        .corazon-caida {
+            position: fixed; top: -10vh; font-size: 1.5rem; color: var(--color-primario);
+            user-select: none; pointer-events: none; z-index: 99; animation: caer linear forwards;
+        }
+        @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        #main-content { display: none; width: 95%; max-width: 800px; text-align: center; padding: 20px; }
+
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px;
+        }
+
+        .menu-item {
+            background: white; padding: 20px; border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer;
+            transition: 0.3s; border: 2px solid transparent;
+        }
+
+        .menu-item:hover { transform: translateY(-5px); border-color: var(--color-secundario); }
+        .menu-item i { font-size: 2rem; display: block; margin-bottom: 10px; }
+
+        .section-container { display: none; animation: fadeIn 0.5s ease; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-back { 
+            background: var(--color-secundario); color: white; border: none; padding: 10px 20px; 
+            border-radius: 10px; cursor: pointer; margin-bottom: 20px; font-weight: bold;
+        }
+
+        /* --- RAZONES (CARTAS GIRATORIAS) --- */
+        .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .card { height: 220px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 15px; overflow: hidden; }
+        .card-front img { width: 100%; height: 100%; object-fit: cover; }
+        .card-back { background: #fff; transform: rotateY(180deg); border: 2px solid var(--color-primario); font-size: 0.9rem; font-weight: 600; padding: 15px; color: #333; }
+
+        /* --- SUEÑOS --- */
+        .dream-list { text-align: left; max-width: 600px; margin: 0 auto 25px auto; }
+        .dream-item { margin-bottom: 15px; padding-left: 25px; position: relative; font-style: italic; }
+        .dream-item::before { content: '✨'; position: absolute; left: 0; color: var(--color-primario); }
+        .dream-label { font-weight: 600; color: var(--color-primario); font-style: normal; display: block; }
+        .foto-suenos { width: 100%; max-width: 450px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); margin-top: 10px; }
+
+        /* --- LISTA DE DESEOS --- */
+        .bucket-list { text-align: left; max-width: 500px; margin: 0 auto; list-style: none; padding: 0; }
+        .bucket-list li { 
+            margin-bottom: 10px; padding: 12px; background: var(--fondo); 
+            border-radius: 10px; display: flex; align-items: center; gap: 15px; 
+            cursor: pointer; transition: 0.2s; border: 1px solid transparent;
+        }
+        .bucket-list li:hover { background: #ffe5ec; border-color: var(--color-secundario); }
+        .order-number { width: 30px; height: 30px; border: 2px solid var(--color-primario); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--color-primario); background: white; flex-shrink: 0; }
+
+        /* --- VALES --- */
+        .voucher-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .voucher { background: var(--dorado); color: white; padding: 15px; border-radius: 10px; cursor: pointer; width: 140px; border: none; font-weight: bold; height: 80px; transition: 0.3s; }
+        .voucher.revealed { background: white; color: var(--color-primario); border: 2px dashed var(--dorado); transform: rotate(-3deg); }
+        .voucher.disabled { opacity: 0.4; filter: grayscale(1); cursor: not-allowed; }
+
+        #timer { display: flex; justify-content: center; gap: 15px; font-weight: bold; color: var(--color-primario); font-size: 2rem; }
+        .spotify-btn { background: #1DB954; color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; }
+        input[type="date"], .btn-entrar { padding: 12px 20px; border-radius: 10px; border: 2px solid var(--color-secundario); margin-bottom: 10px; font-family: inherit; }
+        .btn-entrar { background: var(--color-primario); color: white; border: none; cursor: pointer; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+    <div id="lock-screen">
+        <div class="heart-icon">❤️</div>
+        <h1 class="titulo-grande">¡Feliz San Valentín!</h1>
+        <p class="texto-pequeno">Nuestra Fecha Especial</p>
+        <input type="date" id="fechaInput">
+        <br>
+        <button class="btn-entrar" onclick="validarFecha()">Entrar a mi corazón</button>
+        <p id="error-msg" style="color: red; display: none; margin-top: 10px;">Esa no es la fecha pringada... 🧐</p>
+    </div>
+
+    <div id="main-content">
+        <h1 id="menu-title" style="font-family: 'Dancing Script'; color: var(--color-primario); font-size: 3rem;">Ya era hora que acertaras ❤️</h1>
+        
+        <div id="menu-grid" class="menu-grid">
+            <div class="menu-item" onclick="showSection('sec-tiempo')"><i>⏳</i>Nuestra Historia</div>
+            <div class="menu-item" onclick="showSection('sec-razones')"><i>✨</i>Por qué te quiero</div>
+            <div class="menu-item" onclick="showSection('sec-vales')"><i>🎟️</i>Vales de Amor</div>
+            <div class="menu-item" onclick="showSection('sec-playlist')"><i>🎵</i>Nuestra Música</div>
+            <div class="menu-item" onclick="showSection('sec-bucket')"><i>📍</i>Ordena nuestros deseos</div>
+            <div class="menu-item" onclick="showSection('sec-futuro')"><i>☁️</i>Sueños</div>
+        </div>
+
+        <div id="sec-tiempo" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script';">Llevamos juntos...</h2>
+            <div id="timer">Cargando...</div>
+        </div>
+
+        <div id="sec-razones" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script'; margin-bottom: 20px;">Porque...</h2>
+            <div class="reasons-grid">
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto1.jpeg" alt="Foto 1"></div>
+                        <div class="card-back">A tu lado me siento capaz de todo y me haces ser mejor persona.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto2.jpeg" alt="Foto 2"></div>
+                        <div class="card-back">Eres mi lugar seguro en cualquier momento.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto3.jpeg" alt="Foto 3"></div>
+                        <div class="card-back">Transformas los momentos más simples en recuerdos inolvidables siempre con tu sonrisa.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto4.jpeg" alt="Foto 4"></div>
+                        <div class="card-back">Te quiero aunque seas un desastre y pases de mi.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto5.jpeg" alt="Foto 5"></div>
+                        <div class="card-back">Por acompañarme al Mozzarela y hacer que pase un mejor Erasmus.</div>
+                    </div>
+                </div>
+                <div class="card" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><img src="foto6.jpeg" alt="Foto 6"></div>
+                        <div class="card-back">Me muero por descubrir rutas nuevas, nuevos platos y mil actividades a tu lado.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec-vales" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script';">Tus Vales (Máx. 3)</h2>
+            <p id="count-txt">Seleccionados: 0/3</p>
+            <div class="voucher-grid">
+                <button class="voucher" onclick="usarVale(this, 'Sushi 🍣')">?</button>
+                <button class="voucher" onclick="usarVale(this, 'Entrada Cine 🎬')">?</button>
+                <button class="voucher" onclick="usarVale(this, 'Masaje 💆‍♀️')">?</button>
+                <button class="voucher" onclick="usarVale(this, 'Beso 💋')">?</button>
+                <button class="voucher" onclick="usarVale(this, 'Cocinero Privado 🕯️')">?</button>
+                <button class="voucher" onclick="usarVale(this, 'Ruta 🌳')">?</button>
+            </div>
+        </div>
+
+        <div id="sec-bucket" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script';">Ordena nuestra lista de deseos</h2>
+            <ul class="bucket-list" id="b-list">
+                <li onclick="setOrder(this)"><div class="order-number"></div> Ir a un concierto juntos 🎸</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Adoptar una mascota(en un futuro) 🐶</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Ir a Roma 🇮🇹</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Correr un maratón juntos 🍿</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Aprender a cocinar algo nuevo 🍳</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Carta para abrir en 5 años ✉️</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Viaje en Camper 🚐</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Ir al Oceanogràfic 🐠</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Noche en Hotel Burbuja ✨</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Tarde de Skincare 🧖‍♀️</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Masaje y Spa 🧖‍♂️</li>
+                <li onclick="setOrder(this)"><div class="order-number"></div> Tarde de Manualidades 🎨</li>
+            </ul>
+            <button onclick="resetOrder()" style="margin-top: 15px; border: 1px solid #ccc; background: white; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Reiniciar orden</button>
+        </div>
+
+        <div id="sec-playlist" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script';">Nuestra Música</h2>
+            <a href="https://open.spotify.com/playlist/4VQBHKnUBCDKHVozClHDq7?si=YF1DyNSZQgif9mGOJstjEA&pi=ZFPJ9A2CRpSS5" target="_blank" class="spotify-btn">Abrir nuestra Playlist</a>
+        </div>
+
+        <div id="sec-futuro" class="section-container">
+            <button class="btn-back" onclick="backToMenu()">⬅ Volver</button>
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--color-primario);">Nuestros Sueños</h2>
+            <div class="dream-list">
+                <div class="dream-item"><span class="dream-label">El despertar:</span> "Despertar y que lo primero que vea sea tu cara, aunque estés despeinada y no puedas abrir los ojitos."</div>
+                <div class="dream-item"><span class="dream-label">La mirada:</span> "Seguir mirándote siempre como el primer día."</div>
+                <div class="dream-item"><span class="dream-label">La aventura:</span> "Recorrer el mundo juntos y probar muchos platos nuevos."</div>
+                <div class="dream-item"><span class="dream-label">La libertad:</span> "Tener una camper y que nuestra única preocupación sea dónde ver el atardecer."</div>
+                <div class="dream-item"><span class="dream-label">La certeza:</span> "Todo lo que imagino, lo imagino contigo."</div>
+                <div class="dream-item"><span class="dream-label">El futuro:</span> "No sé qué nos depara el futuro, pero sé que quiero que estés en él."</div>
+            </div>
+            <img src="nuestra_foto.jpeg" alt="Nosotros" class="foto-suenos">
+        </div>
+    </div>
+
+    <script>
+        const FECHA_PASSWORD = "2025-07-14"; 
+        const FECHA_INICIO_REAL = new Date("2025-02-02T00:00:00"); 
+        let valesCount = 0;
+        let currentRank = 1;
+
+        function validarFecha() {
+            if (document.getElementById('fechaInput').value === FECHA_PASSWORD) {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.body.style.justifyContent = 'flex-start';
+                document.getElementById('musica').play().catch(() => {});
+                setInterval(actualizarContador, 1000);
+                setInterval(crearCorazon, 300);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function setOrder(el) {
+            const numDiv = el.querySelector('.order-number');
+            if (numDiv.innerText === "") {
+                numDiv.innerText = currentRank;
+                numDiv.style.background = "var(--color-primario)";
+                numDiv.style.color = "white";
+                currentRank++;
+            }
+        }
+
+        function resetOrder() {
+            currentRank = 1;
+            document.querySelectorAll('.order-number').forEach(div => {
+                div.innerText = "";
+                div.style.background = "white";
+                div.style.color = "var(--color-primario)";
+            });
+        }
+
+        function showSection(id) {
+            document.getElementById('menu-grid').style.display = 'none';
+            document.getElementById('menu-title').style.display = 'none';
+            document.querySelectorAll('.section-container').forEach(s => s.style.display = 'none');
+            const section = document.getElementById(id);
+            if(section) section.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function backToMenu() {
+            document.querySelectorAll('.section-container').forEach(s => s.style.display = 'none');
+            document.getElementById('menu-grid').style.display = 'grid';
+            document.getElementById('menu-title').style.display = 'block';
+        }
+
+        function actualizarContador() {
+            const dif = new Date() - FECHA_INICIO_REAL;
+            const d = Math.floor(dif / 86400000);
+            const h = Math.floor((dif % 86400000) / 3600000);
+            const m = Math.floor((dif % 3600000) / 60000);
+            const s = Math.floor((dif % 60000) / 1000);
+            document.getElementById('timer').innerHTML = `<div>${d}d</div><div>${h}h</div><div>${m}m</div><div>${s}s</div>`;
+        }
+
+        function crearCorazon() {
+            const c = document.createElement('div');
+            c.classList.add('corazon-caida'); c.innerHTML = '❤️';
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+
+        function usarVale(btn, premio) {
+            if (valesCount < 3 && !btn.classList.contains('revealed')) {
+                valesCount++; btn.innerText = premio; btn.classList.add('revealed');
+                document.getElementById('count-txt').innerText = `Seleccionados: ${valesCount}/3`;
+                if (valesCount === 3) {
+                    document.querySelectorAll('.voucher').forEach(v => { if (!v.classList.contains('revealed')) v.classList.add('disabled'); });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
